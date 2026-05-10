@@ -247,7 +247,7 @@
 <body>
 
   <!-- MODALE LICENCE -->
-  <div class="overlay" id="licenseOverlay" aria-modal="true" role="dialog" aria-labelledby="licenseTitle">
+  <div class="overlay hidden" id="licenseOverlay" aria-modal="true" role="dialog" aria-labelledby="licenseTitle">
     <div class="modal">
       <div class="modal-head">
         <h3 id="licenseTitle">Conditions d'utilisation</h3>
@@ -896,7 +896,6 @@
 
     /* ---- INIT ---- */
     document.addEventListener("DOMContentLoaded",()=>{
-      document.body.style.overflow="hidden";
       initSelects();
       renderTable();
 
@@ -944,11 +943,9 @@
       // Licence
       $("#closeLicense").addEventListener("click",()=>{
         $("#licenseOverlay").classList.add("hidden");
-        document.body.style.overflow="";
       });
       $("#openLicenseFooter").addEventListener("click",()=>{
         $("#licenseOverlay").classList.remove("hidden");
-        document.body.style.overflow="hidden";
       });
       // Note méthodologique
       const mt=$("#methodeToggle");
