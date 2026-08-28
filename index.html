@@ -33,6 +33,34 @@
     h1{margin:0 0 12px;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(2rem,1.2rem + 2.8vw,3.5rem);line-height:1.05;font-weight:700;max-width:18ch;}
     .intro{margin:0 0 14px;max-width:82ch;color:var(--muted);font-size:1rem;}
     .credits{margin:0;padding-top:14px;border-top:1px solid var(--line-soft);color:var(--text);font-size:.95rem;line-height:1.7;}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;}
+    .btn-contact{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font-size:.88rem;font-weight:600;}
+    .btn-contact svg{flex-shrink:0;}
+
+    /* BULLE CONTACT (repli si mailto ne s'ouvre pas) */
+    .contact-popover{
+      display:none;position:absolute;top:calc(100% + 10px);left:0;z-index:10;
+      width:min(320px,100%);
+      background:white;border:1px solid var(--line);border-radius:var(--radius-md);
+      padding:16px 18px;box-shadow:0 8px 24px rgba(40,37,29,.14);
+      font-size:.88rem;line-height:1.5;
+    }
+    .contact-popover.visible{display:block;}
+    .contact-popover p{margin:0 0 10px;color:var(--muted);}
+    .contact-popover-row{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;padding:8px 10px;}
+    .contact-popover-email{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.86rem;color:var(--text);font-weight:600;}
+    .contact-copy-btn{
+      flex-shrink:0;display:inline-flex;align-items:center;gap:6px;
+      height:30px;padding:0 12px;border-radius:8px;border:1px solid var(--line);
+      background:white;color:var(--accent);font-size:.78rem;font-weight:600;cursor:pointer;transition:.18s ease;
+    }
+    .contact-copy-btn:hover{border-color:var(--accent);background:var(--accent-soft);}
+    .contact-copy-btn.copied{background:var(--accent);border-color:var(--accent);color:white;}
+    .contact-popover-close{
+      position:absolute;top:8px;right:10px;background:none;border:none;cursor:pointer;
+      color:var(--faint);font-size:16px;line-height:1;padding:2px 6px;border-radius:6px;
+    }
+    .contact-popover-close:hover{background:var(--surface-2);color:var(--text);}
 
     /* NOTICE */
     .notice{display:flex;gap:14px;align-items:flex-start;background:var(--warning-bg);border:1px solid var(--warning-line);border-radius:var(--radius-md);padding:14px 18px;margin-bottom:14px;}
@@ -241,7 +269,12 @@
       footer{flex-direction:column;align-items:flex-start;padding:16px 0 24px;}
       .methode-wrap{margin:0 12px 24px;}
       .methode-body{padding:18px 16px;}
+      .comments-wrap{padding:16px;}
+      .contact-popover{width:calc(100vw - 56px);left:0;}
     }
+
+    /* COMMENTAIRES */
+    .comments-wrap{padding:22px 24px 26px;background:var(--surface);}
   </style>
 </head>
 <body>
@@ -289,6 +322,20 @@
         dans le cadre du Master 1, UGA ARSH, 2026.<br>
         <em>Déposséder : confiscation et effacement social des réformés dans le Dauphiné (1671-1715)</em>.
       </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-contact" id="contactBtn" href="mailto:titouan.barthelemy12@gmail.com?subject=Contact%20%E2%80%93%20Confiscations%20de%20biens%20protestants%20en%20Dauphin%C3%A9%2C%201688" aria-label="Contacter l'auteur par email" aria-describedby="contactPopover">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          Me contacter par email
+        </a>
+        <div class="contact-popover" id="contactPopover" role="dialog" aria-label="Adresse email de contact">
+          <button class="contact-popover-close" type="button" id="contactPopoverClose" aria-label="Fermer">✕</button>
+          <p>Si votre messagerie ne s'est pas ouverte, copiez directement l'adresse :</p>
+          <div class="contact-popover-row">
+            <span class="contact-popover-email" id="contactEmailText">titouan.barthelemy12@gmail.com</span>
+            <button class="contact-copy-btn" type="button" id="contactCopyBtn">Copier</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="panel" aria-labelledby="tableTitle">
@@ -439,6 +486,25 @@
         </p>
       </div>
     </div>
+
+    <section class="panel" aria-labelledby="commentsTitle">
+      <div class="panel-head">
+        <h2 id="commentsTitle">Commentaires</h2>
+        <p class="panel-head-desc">Une remarque, une question ou une source complémentaire à signaler ? Laissez un commentaire ci-dessous.</p>
+      </div>
+      <div class="comments-wrap">
+        <div
+          id="echothread"
+          data-shortname="test-1"
+          data-api-key="YbV4ff9zqr51JFPeAGjfxMEPpvblLeYzpjBylwLxB80"
+          data-identifier="confiscations-dauphine-1688"
+          data-page-url="https://encheres1688tbm1.onrender.com/"
+          data-theme="light"
+          data-theme-source="--bg"
+          data-accent-color="#01696f"
+        ></div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -896,6 +962,9 @@
 
     /* ---- INIT ---- */
     document.addEventListener("DOMContentLoaded",()=>{
+      // Affiche la fenêtre de licence à chaque chargement de la page
+      $("#licenseOverlay").classList.remove("hidden");
+
       initSelects();
       renderTable();
 
@@ -940,6 +1009,38 @@
       $("#viewBtnCards").addEventListener("click",()=>setView("cards"));
       $("#viewBtnTable").addEventListener("click",()=>setView("table"));
 
+      // Contact par email (bulle de secours si mailto ne s'ouvre pas)
+      $("#contactBtn").addEventListener("click",()=>{
+        $("#contactPopover").classList.add("visible");
+      });
+      $("#contactPopoverClose").addEventListener("click",()=>{
+        $("#contactPopover").classList.remove("visible");
+      });
+      $("#contactCopyBtn").addEventListener("click",async()=>{
+        const email = $("#contactEmailText").textContent.trim();
+        const btn = $("#contactCopyBtn");
+        try{
+          await navigator.clipboard.writeText(email);
+        }catch(e){
+          const ta=document.createElement("textarea");
+          ta.value=email;ta.style.position="fixed";ta.style.opacity="0";
+          document.body.appendChild(ta);ta.select();
+          try{document.execCommand("copy");}catch(err){}
+          document.body.removeChild(ta);
+        }
+        const original = btn.textContent;
+        btn.textContent = "Copié !";
+        btn.classList.add("copied");
+        setTimeout(()=>{btn.textContent = original; btn.classList.remove("copied");}, 2000);
+      });
+      document.addEventListener("click",(e)=>{
+        const pop = $("#contactPopover");
+        if(!pop.classList.contains("visible")) return;
+        if(!pop.contains(e.target) && e.target.id!=="contactBtn" && !e.target.closest("#contactBtn")){
+          pop.classList.remove("visible");
+        }
+      });
+
       // Licence
       $("#closeLicense").addEventListener("click",()=>{
         $("#licenseOverlay").classList.add("hidden");
@@ -960,5 +1061,8 @@
       });
     });
   </script>
+
+  <!-- Widget de commentaires -->
+  <script src="https://cdn.echothread.io/widget.js" async></script>
 </body>
 </html>
